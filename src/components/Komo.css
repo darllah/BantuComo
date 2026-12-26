@@ -1,0 +1,116 @@
+.komo {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.komo__skin {
+  fill: var(--skin);
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.komo__mark {
+  fill: none;
+  stroke: var(--skin-dark);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.komo__claw {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.komo__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.komo__shadow {
+  fill: var(--ink);
+  opacity: 0.35;
+}
+
+.komo__figure,
+.komo__head,
+.komo__helmet,
+.komo__shadow,
+.komo__wave {
+  transform-box: view-box;
+}
+
+.komo__figure,
+.komo__shadow {
+  transform-origin: 126px 286px;
+}
+
+.komo__head {
+  transform-origin: 130px 204px;
+}
+
+.komo__helmet {
+  transform-origin: 130px 90px;
+}
+
+.komo__wave {
+  transform-origin: 166px 216px;
+}
+
+.komo__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* idle: napas naik turun dan berkedip */
+.komo--idle .komo__figure {
+  animation: komo-breathe 2.6s ease-in-out infinite;
+}
+
+.komo--idle .komo__head {
+  animation: komo-nod 2.6s ease-in-out infinite;
+}
+
+.komo--idle .komo__eyes {
+  animation: komo-blink 4.2s infinite;
+}
+
+.komo__wave {
+  animation: komo-wave 2.6s ease-in-out infinite;
+}
+
+/* panic: gemetar dan berkeringat */
+.komo--panic .komo__figure {
+  animation: komo-tremble 160ms linear infinite;
+}
+
+.komo__sweat {
+  animation: komo-sweat 900ms ease-in infinite;
+}
+
+/* happy: melompat, koin berhamburan */
+.komo--happy .komo__figure {
+  animation: komo-jump 760ms cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+
+.komo--happy .komo__shadow {
+  animation: komo-jump-shadow 760ms cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+
+.komo__coin {
+  animation: komo-coin 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+
+/* oops: helm miring, goyang pelan */
+.komo--oops .komo__helmet {
+  transform: translate(12px, 0) rotate(15deg);
+}
+
+.komo--oops .komo__figure {
+  animation: komo-sway 2.2s ease-in-out infinite;
+}

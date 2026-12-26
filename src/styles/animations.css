@@ -1,0 +1,96 @@
+/* Perpindahan layar: bukaan bundar ala kartun lama. */
+@keyframes iris {
+  from { clip-path: circle(12% at 50% 60%); }
+  to { clip-path: circle(125% at 50% 60%); }
+}
+
+@keyframes komo-breathe {
+  50% { transform: scale(1.015, 0.975); }
+}
+
+@keyframes komo-nod {
+  50% { transform: translateY(3px) rotate(-1.5deg); }
+}
+
+@keyframes komo-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.06); }
+}
+
+@keyframes komo-wave {
+  0%, 50%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(14deg); }
+  20%, 40% { transform: rotate(-9deg); }
+}
+
+@keyframes komo-tremble {
+  25% { transform: translateX(-3px) rotate(-0.8deg); }
+  75% { transform: translateX(3px) rotate(0.8deg); }
+}
+
+@keyframes komo-sweat {
+  0% { transform: translateY(-8px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(34px); opacity: 0; }
+}
+
+@keyframes komo-jump {
+  0%, 100% { transform: scale(1.06, 0.92); }
+  18% { transform: scale(0.97, 1.04); }
+  50% { transform: translateY(-38px); }
+  82% { transform: scale(0.97, 1.04); }
+}
+
+@keyframes komo-jump-shadow {
+  50% { transform: scale(0.62); opacity: 0.18; }
+}
+
+@keyframes komo-coin {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  15% { opacity: 1; }
+  60% { transform: translate(var(--dx), var(--dy)); opacity: 1; }
+  100% { transform: translate(calc(var(--dx) * 1.1), calc(var(--dy) + 70px)); opacity: 0; }
+}
+
+@keyframes komo-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes drift {
+  to { transform: translateX(var(--drift, 40px)); }
+}
+
+/* Lebar satu gelombang di SeaWaves adalah 80px. */
+@keyframes sea {
+  to { transform: translateX(-80px); }
+}
+
+@keyframes plume {
+  0% { transform: translateY(14px) scale(0.75); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-26px) scale(1.15); opacity: 0; }
+}
+
+@keyframes bob {
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes ripple {
+  from { transform: scale(0.8); opacity: 0.9; }
+  to { transform: scale(1.18); opacity: 0; }
+}
+
+@keyframes nudge {
+  25% { transform: translateX(-5px) rotate(-2deg); }
+  75% { transform: translateX(5px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

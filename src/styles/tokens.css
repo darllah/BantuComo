@@ -1,0 +1,32 @@
+:root {
+  /* Warna utama dari PRD 8.1 */
+  --navy: #0E1089;
+  --lime: #AFFB4F;
+  --ink: #010048;
+  --btn: #58B769;
+  --btn-ink: #142C11;
+  --coin: #F2BB41;
+  --brick: #D89754;
+  --water: #62ACC0;
+  --white: #FFFFFF;
+
+  /* Turunan warna utama untuk sisi terang dan gelap ilustrasi */
+  --btn-light: #8FE09C;
+  --btn-dark: #3D8F50;
+  --coin-light: #FFE08A;
+  --brick-dark: #A9683A;
+  --lime-light: #D9FF9E;
+  --water-dark: #2F6FA8;
+
+  /* Kulit Komo */
+  --skin: #8FA04A;
+  --skin-dark: #6B7434;
+  --skin-light: #D3D28A;
+  --tongue: #F27A8E;
+
+  --font-title: 'Bungee', 'Arial Black', sans-serif;
+  --font-arcade: 'Press Start 2P', monospace;
+  --font-body: 'Nunito', system-ui, sans-serif;
+
+  --column: 480px;
+}

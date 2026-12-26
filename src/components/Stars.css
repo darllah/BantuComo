@@ -1,0 +1,13 @@
+.stars {
+  display: inline-flex;
+}
+
+.stars svg {
+  width: 28px;
+  height: 28px;
+  margin-inline: -2px;
+}
+
+.stars svg:nth-child(2) {
+  transform: translateY(-5px) scale(1.12);
+}

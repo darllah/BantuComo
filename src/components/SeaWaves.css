@@ -1,0 +1,45 @@
+.sea-waves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sea-waves__row {
+  position: absolute;
+  left: 0;
+  width: calc(100% + 80px);
+  height: 140px;
+  animation: sea 7s linear infinite;
+}
+
+.sea-waves__water {
+  fill: var(--wave);
+}
+
+.sea-waves__foam {
+  fill: none;
+  stroke: var(--foam);
+  stroke-width: 4;
+}
+
+.sea-waves__row--1 {
+  --wave: var(--water);
+  --foam: #A9DDE2;
+  top: 0;
+  animation-duration: 11s;
+}
+
+.sea-waves__row--2 {
+  --wave: #4A8FB6;
+  --foam: #83C4D2;
+  top: 34px;
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+
+.sea-waves__row--3 {
+  --wave: var(--water-dark);
+  --foam: #5C9FC6;
+  top: 70px;
+  animation-duration: 5.5s;
+}

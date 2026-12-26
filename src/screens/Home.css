@@ -1,0 +1,177 @@
+.home {
+  --ground: clamp(200px, 30dvh, 270px);
+  --sea: clamp(90px, 14dvh, 130px);
+}
+
+.home__scenery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.home__scenery > * {
+  position: absolute;
+}
+
+.home__sun {
+  top: 7%;
+  left: calc(50% - 230px);
+  width: 150px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #F3FFB0;
+  box-shadow:
+    0 0 0 34px rgb(243 255 176 / 0.45),
+    0 0 0 76px rgb(243 255 176 / 0.28);
+}
+
+.home__cloud {
+  width: 150px;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.home__cloud--1 {
+  top: 30%;
+  left: calc(50% - 250px);
+}
+
+.home__cloud--2 {
+  --drift: -50px;
+  top: 5%;
+  left: calc(50% + 330px);
+  width: 220px;
+  animation-duration: 18s;
+}
+
+.home__cloud--3 {
+  top: 20%;
+  left: calc(50% - 620px);
+  width: 190px;
+  animation-duration: 22s;
+}
+
+.home__island {
+  bottom: calc(var(--ground) + var(--sea) - 42px);
+  left: 50%;
+  width: clamp(640px, 86vw, 1080px);
+  transform: translateX(-58%);
+}
+
+.home__plume {
+  transform-box: fill-box;
+  transform-origin: center;
+  overflow: visible;
+  animation: plume 5s ease-out infinite;
+}
+
+.home__sea {
+  inset-inline: 0;
+  bottom: calc(var(--ground) - 24px);
+  height: calc(var(--sea) + 14px);
+  /* Mulai di bawah puncak ombak supaya pulau terlihat di sela gelombang. */
+  background: linear-gradient(transparent 60px, var(--water-dark) 60px);
+}
+
+.home__ground {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--ground);
+}
+
+.home__palm,
+.home__sign {
+  bottom: calc(var(--ground) - 14px);
+}
+
+.home__palm {
+  left: calc(50% - 540px);
+  width: 250px;
+}
+
+.home__sign {
+  left: calc(50% + 300px);
+  width: 190px;
+}
+
+/* Layar sempit: hiasan samping hanya mengganggu Komo. */
+@media (max-width: 720px) {
+  .home__palm,
+  .home__sign {
+    display: none;
+  }
+
+  .home__cloud--1 {
+    top: 28%;
+    left: calc(50% + 60px);
+  }
+}
+
+.home__column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, var(--column));
+  height: max(100dvh, 600px);
+  margin-inline: auto;
+}
+
+.home__sound {
+  align-self: flex-end;
+  margin: 14px 16px -8px;
+}
+
+.home__stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  margin-bottom: -12px;
+}
+
+.home__komo {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  /* Rasio gambar Komo 260 banding 300 */
+  width: calc(clamp(220px, 37dvh, 350px) * 0.867);
+}
+
+.home__bubble {
+  position: absolute;
+  /* Setinggi kepala Komo, tapi tidak pernah naik menutupi logo di layar pendek. */
+  bottom: min(clamp(150px, 26dvh, 250px), 100% - 118px);
+  left: 4%;
+  z-index: 1;
+  width: 136px;
+  padding: 10px 12px 12px;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  background: var(--white);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.home__bubble::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: -14px;
+  width: 22px;
+  height: 22px;
+  border: solid var(--ink);
+  border-width: 0 4px 4px 0;
+  border-bottom-right-radius: 6px;
+  background: var(--white);
+  transform: skewY(38deg);
+  clip-path: polygon(-20% 40%, 100% 0, 120% 120%, -20% 120%);
+}
+
+.home__action {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--ground);
+  padding: 96px 24px 0;
+}
