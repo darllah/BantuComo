@@ -10,6 +10,7 @@ import { Certificate } from './screens/Certificate';
 import { Home } from './screens/Home';
 import { IslandMap } from './screens/IslandMap';
 import { SceneScreen } from './screens/SceneScreen';
+import { ScoreBoard } from './screens/ScoreBoard';
 import { StickerBook } from './screens/StickerBook';
 import { StickerReward } from './screens/StickerReward';
 
@@ -38,11 +39,14 @@ export function App() {
           progress={progress}
           onBack={() => dispatch({ type: 'goTo', screen: 'home' })}
           onOpenBook={() => dispatch({ type: 'goTo', screen: 'book' })}
+          onOpenScore={() => dispatch({ type: 'goTo', screen: 'score' })}
           onSelectLevel={(levelId) => dispatch({ type: 'startLevel', levelId })}
         />
       );
     case 'book':
       return <StickerBook progress={progress} onBack={goToMap} />;
+    case 'score':
+      return <ScoreBoard progress={progress} onBack={goToMap} />;
     case 'certificate':
       return <Certificate totalStars={totalStars(progress.stars)} onPlayAgain={goToMap} />;
   }

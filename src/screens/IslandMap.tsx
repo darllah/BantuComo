@@ -8,7 +8,7 @@ import { levels } from '../data/levels';
 import { totalStars } from '../game/stars';
 import type { Level, Progress } from '../game/types';
 import { RegionArt } from '../icons/regions';
-import { BackIcon, BookIcon, LockIcon, StarIcon } from '../icons/ui';
+import { BackIcon, BookIcon, LockIcon, StarIcon, TrophyIcon } from '../icons/ui';
 import { playSound } from '../lib/sound';
 import './IslandMap.css';
 
@@ -16,6 +16,7 @@ interface IslandMapProps {
   progress: Progress;
   onBack: () => void;
   onOpenBook: () => void;
+  onOpenScore: () => void;
   onSelectLevel: (levelId: number) => void;
 }
 
@@ -37,7 +38,7 @@ const routePath = positions
   })
   .join('');
 
-export function IslandMap({ progress, onBack, onOpenBook, onSelectLevel }: IslandMapProps) {
+export function IslandMap({ progress, onBack, onOpenBook, onOpenScore, onSelectLevel }: IslandMapProps) {
   const activeLevel = levels.find((level) => level.id === progress.unlockedLevel);
   const starCount = totalStars(progress.stars);
   const [message, setMessage] = useState(
@@ -102,6 +103,9 @@ export function IslandMap({ progress, onBack, onOpenBook, onSelectLevel }: Islan
           <p className="map__message" role="status">
             {message}
           </p>
+          <Button variant="icon" label="Buka Papan Skor" onClick={onOpenScore}>
+            <TrophyIcon />
+          </Button>
           <Button variant="icon" label="Buka Buku Stiker" onClick={onOpenBook}>
             <BookIcon />
           </Button>

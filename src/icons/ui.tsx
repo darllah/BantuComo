@@ -60,3 +60,12 @@ export function BookIcon() {
     </svg>
   );
 }
+
+export function TrophyIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...stroke}>
+      <path d="M9 4h14v8a7 7 0 0 1-14 0z" fill="var(--coin)" />
+      <path d="M9 7H4q0 8 7 8M23 7h5q0 8-7 8M16 19v6M10 28h12" />
+    </svg>
+  );
+}

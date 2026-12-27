@@ -84,7 +84,7 @@
 .certificate {
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
   padding: 14px 10px;
   border: 5px solid var(--ink);
@@ -98,6 +98,10 @@
 .certificate h1,
 .certificate > p:not(.certificate__total) {
   padding-inline: 10px;
+}
+
+.certificate .certificate__score {
+  font-weight: 900;
 }
 
 .certificate h2 {

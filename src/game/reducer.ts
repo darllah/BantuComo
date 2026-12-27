@@ -2,7 +2,7 @@ import { levels } from '../data/levels';
 import { calcStars } from './stars';
 import type { Level, Progress } from './types';
 
-export type Screen = 'home' | 'map' | 'scene' | 'bag' | 'sticker' | 'book' | 'certificate';
+export type Screen = 'home' | 'map' | 'scene' | 'bag' | 'sticker' | 'book' | 'score' | 'certificate';
 
 /** Satu kali bermain satu level. */
 export interface LevelRun {

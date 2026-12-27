@@ -3,6 +3,7 @@ import { Button } from '../components/Button';
 import { Sticker } from '../components/Sticker';
 import { levels } from '../data/levels';
 import { StarIcon } from '../icons/ui';
+import { successScore } from '../game/stars';
 import { playSound } from '../lib/sound';
 import './Rewards.css';
 
@@ -27,6 +28,9 @@ export function Certificate({ totalStars, onPlayAgain }: { totalStars: number; o
             <span>
               {totalStars}/{levels.length * 3}
             </span>
+          </p>
+          <p className="certificate__score">
+            Indeks keberhasilan: {successScore(totalStars, levels.length * 3)}/100
           </p>
           <ul className="certificate__stickers">
             {levels.map((level) => (
