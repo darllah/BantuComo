@@ -1,0 +1,169 @@
+/* Dipakai layar stiker, buku stiker, dan sertifikat. */
+.rewards__column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, var(--column));
+  min-height: max(100dvh, 600px);
+  margin-inline: auto;
+  padding: 12px 14px 16px;
+}
+
+.rewards__column--center {
+  justify-content: center;
+}
+
+.rewards ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rewards__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.rewards__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(24px, 7.5vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.rewards__prize {
+  width: min(78%, 300px);
+  animation: pop 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rewards__prize figcaption {
+  font-size: 20px;
+}
+
+.rewards__stars {
+  margin-block: 4px 20px;
+}
+
+.rewards__stars .stars svg {
+  width: 72px;
+  height: 72px;
+}
+
+.rewards .rewards__book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  /* Ikut tinggi layar supaya lima stiker muat tanpa menggulir. */
+  width: min(100%, 360px, 43dvh);
+}
+
+.rewards__book li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+}
+
+/* Stiker kelima berada di tengah. */
+.rewards__book .sticker figcaption {
+  font-size: 14px;
+}
+
+.rewards__book li:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 10px);
+}
+
+.certificate {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 10px;
+  border: 5px solid var(--ink);
+  border-radius: 24px;
+  outline: 6px solid var(--coin);
+  outline-offset: -13px;
+  background: var(--white);
+  text-align: center;
+}
+
+.certificate h1,
+.certificate > p:not(.certificate__total) {
+  padding-inline: 10px;
+}
+
+.certificate h2 {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.certificate__total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-arcade);
+  font-size: 22px;
+}
+
+.certificate__total svg {
+  width: 38px;
+  height: 38px;
+}
+
+.certificate__total span {
+  padding-top: 6px;
+}
+
+.rewards .certificate__stickers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  width: 100%;
+  padding-inline: 8px;
+}
+
+.certificate__stickers li {
+  width: calc(33.33% - 8px);
+}
+
+.certificate__stickers figcaption {
+  font-size: 12px;
+}
+
+.certificate__numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  width: 100%;
+  margin: 0;
+  padding-inline: 10px;
+}
+
+.certificate__numbers div {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0 2px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--lime-light);
+}
+
+.certificate__numbers dt {
+  font-family: var(--font-arcade);
+  font-size: 14px;
+}
+
+.certificate__numbers dd {
+  margin: 0;
+  font-size: 16px;
+}

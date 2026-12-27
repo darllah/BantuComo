@@ -1,0 +1,109 @@
+.stage {
+  position: relative;
+  overflow: hidden;
+  border: 5px solid var(--ink);
+  border-radius: 28px;
+  background: var(--navy);
+  container-type: size;
+}
+
+.stage__world {
+  position: absolute;
+  inset: 0;
+}
+
+.stage__world > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage__komo {
+  position: absolute;
+  bottom: 5cqw;
+  left: 50%;
+  width: min(54cqw, 58cqh);
+  aspect-ratio: 260 / 300;
+  transform: translateX(-50%);
+}
+
+.stage--shake .stage__world {
+  inset: -8px;
+  animation: quake 420ms linear infinite;
+}
+
+.effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.effect span {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+}
+
+/* shake: serpihan jatuh */
+.effect--shake span {
+  width: calc(var(--size) * 9px);
+  height: calc(var(--size) * 9px);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--brick);
+  animation: fall 1.6s var(--delay) linear infinite;
+}
+
+/* water: dua lapis air yang naik */
+.effect--water span {
+  top: auto;
+  bottom: 0;
+  left: -40px;
+  width: calc(100% + 80px);
+  height: 19cqw;
+  background:
+    radial-gradient(circle at 20px 20px, var(--water) 20px, transparent 21px) 0 0 / 40px 30px repeat-x,
+    linear-gradient(transparent 18px, var(--water) 18px);
+  opacity: 0.72;
+  animation: flood 4s ease-in-out infinite;
+}
+
+.effect--water span + span {
+  height: 14cqw;
+  animation-delay: -2s;
+  animation-duration: 3s;
+}
+
+/* ash: abu turun */
+.effect--ash {
+  background: rgb(70 66 90 / 0.18);
+}
+
+.effect--ash span {
+  width: calc(var(--size) * 6px);
+  height: calc(var(--size) * 6px);
+  border-radius: 50%;
+  background: #56536b;
+  animation: fall 3.4s var(--delay) linear infinite;
+}
+
+/* smoke dan gas: gumpalan bergerak */
+.effect--smoke span,
+.effect--gas span {
+  top: calc(var(--y) * 0.55);
+  width: calc(var(--size) * 90px);
+  height: calc(var(--size) * 52px);
+  margin-left: -45px;
+  border-radius: 50%;
+  animation: billow 4s var(--delay) ease-in-out infinite alternate;
+}
+
+.effect--smoke span {
+  background: radial-gradient(closest-side, rgb(78 76 98 / 0.85), rgb(78 76 98 / 0));
+}
+
+.effect--gas span {
+  top: calc(30% + var(--y) * 0.6);
+  background: radial-gradient(closest-side, rgb(214 235 40 / 0.9), rgb(214 235 40 / 0));
+}

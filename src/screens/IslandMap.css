@@ -110,7 +110,14 @@
   stroke-dasharray: 1 15;
 }
 
+.map__footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .map__message {
+  flex: 1;
   display: grid;
   place-items: center;
   min-height: 64px;

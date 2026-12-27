@@ -1,0 +1,56 @@
+.sticker {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.sticker__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 6px var(--white);
+}
+
+.sticker__komo {
+  width: 66%;
+  margin-bottom: 4%;
+}
+
+/* Stiker diam, tidak bernapas seperti Komo di gim. */
+.sticker .komo * {
+  animation: none;
+}
+
+.sticker__badge {
+  position: absolute;
+  right: -5%;
+  bottom: 0;
+  width: 50%;
+}
+
+.sticker__lock {
+  width: 30%;
+}
+
+.sticker--locked .sticker__disc {
+  border-style: dashed;
+  background: #d5dcf0;
+}
+
+.sticker figcaption {
+  position: relative;
+  margin-top: -10px;
+  padding: 1px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: var(--white);
+  font-size: 16px;
+  font-weight: 900;
+  white-space: nowrap;
+}

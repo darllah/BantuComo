@@ -34,15 +34,15 @@
 
 .button--primary {
   width: min(100%, 272px);
-  height: 88px;
+  height: 68px;
   font-family: var(--font-arcade);
-  font-size: 28px;
+  font-size: 16px;
 }
 
 .button--primary .button__face {
   /* Press Start 2P punya ruang kosong di bawah huruf. */
   padding-top: 6px;
-  letter-spacing: 0.04em;
+  line-height: 1.5;
 }
 
 .button--icon {

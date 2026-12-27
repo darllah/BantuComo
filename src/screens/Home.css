@@ -175,3 +175,8 @@
   height: var(--ground);
   padding: 96px 24px 0;
 }
+
+.home__action .button {
+  height: 88px;
+  font-size: 28px;
+}

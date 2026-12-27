@@ -5,15 +5,18 @@ import { Cloud } from '../components/Cloud';
 import { Komo } from '../components/Komo';
 import { Stars } from '../components/Stars';
 import { levels } from '../data/levels';
+import { totalStars } from '../game/stars';
 import type { Level, Progress } from '../game/types';
 import { RegionArt } from '../icons/regions';
-import { BackIcon, LockIcon, StarIcon } from '../icons/ui';
+import { BackIcon, BookIcon, LockIcon, StarIcon } from '../icons/ui';
 import { playSound } from '../lib/sound';
 import './IslandMap.css';
 
 interface IslandMapProps {
   progress: Progress;
   onBack: () => void;
+  onOpenBook: () => void;
+  onSelectLevel: (levelId: number) => void;
 }
 
 /** Titik tengah tiap wilayah dalam persen, dari bawah (Level 1) ke atas (Level 5). */
@@ -34,9 +37,9 @@ const routePath = positions
   })
   .join('');
 
-export function IslandMap({ progress, onBack }: IslandMapProps) {
+export function IslandMap({ progress, onBack, onOpenBook, onSelectLevel }: IslandMapProps) {
   const activeLevel = levels.find((level) => level.id === progress.unlockedLevel);
-  const totalStars = Object.values(progress.stars).reduce((sum, stars) => sum + stars, 0);
+  const starCount = totalStars(progress.stars);
   const [message, setMessage] = useState(
     activeLevel ? `Ketuk ${activeLevel.name} untuk mulai!` : 'Semua wilayah sudah aman!',
   );
@@ -50,8 +53,7 @@ export function IslandMap({ progress, onBack }: IslandMapProps) {
       return;
     }
     playSound('tap');
-    // Tahap 3: ganti dengan pindah ke layar kejadian.
-    setMessage(`${level.name} masih dibangun. Tunggu sebentar, ya!`);
+    onSelectLevel(level.id);
   }
 
   return (
@@ -69,9 +71,9 @@ export function IslandMap({ progress, onBack }: IslandMapProps) {
             <BackIcon />
           </Button>
           <h1 className="map__title">Peta Pulau</h1>
-          <p className="map__total" aria-label={`${totalStars} bintang terkumpul`}>
+          <p className="map__total" aria-label={`${starCount} bintang terkumpul`}>
             <StarIcon />
-            <span>{totalStars}</span>
+            <span>{starCount}</span>
           </p>
         </header>
 
@@ -96,9 +98,14 @@ export function IslandMap({ progress, onBack }: IslandMapProps) {
           </ol>
         </div>
 
-        <p className="map__message" role="status">
-          {message}
-        </p>
+        <footer className="map__footer">
+          <p className="map__message" role="status">
+            {message}
+          </p>
+          <Button variant="icon" label="Buka Buku Stiker" onClick={onOpenBook}>
+            <BookIcon />
+          </Button>
+        </footer>
       </div>
     </main>
   );

@@ -1,4 +1,4 @@
-type SoundName = 'tap' | 'wrong';
+type SoundName = 'tap' | 'correct' | 'wrong' | 'sticker';
 
 interface Note {
   frequency: number;
@@ -10,6 +10,17 @@ const sounds: Record<SoundName, Note[]> = {
   tap: [
     { frequency: 520, start: 0, duration: 0.06 },
     { frequency: 780, start: 0.06, duration: 0.09 },
+  ],
+  correct: [
+    { frequency: 523, start: 0, duration: 0.09 },
+    { frequency: 659, start: 0.09, duration: 0.09 },
+    { frequency: 880, start: 0.18, duration: 0.18 },
+  ],
+  sticker: [
+    { frequency: 523, start: 0, duration: 0.1 },
+    { frequency: 659, start: 0.1, duration: 0.1 },
+    { frequency: 784, start: 0.2, duration: 0.1 },
+    { frequency: 1047, start: 0.3, duration: 0.3 },
   ],
   wrong: [
     { frequency: 240, start: 0, duration: 0.1 },

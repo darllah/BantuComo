@@ -47,3 +47,16 @@ export function StarIcon({ filled = true }: { filled?: boolean }) {
     </svg>
   );
 }
+
+export function BookIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...stroke}>
+      <path d="M16 8Q10 3 3 6v20q7-3 13 2 6-5 13-2V6q-7-3-13 2zv20" />
+      <path
+        d="M22.5 11l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z"
+        fill="var(--coin)"
+        strokeWidth="1.8"
+      />
+    </svg>
+  );
+}
