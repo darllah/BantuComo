@@ -47,7 +47,7 @@
 }
 
 .rewards__stars {
-  margin-block: 4px 20px;
+  margin-block: 0 4px;
 }
 
 .rewards__stars .stars svg {

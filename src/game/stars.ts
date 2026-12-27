@@ -7,6 +7,8 @@ export function totalStars(stars: Record<number, number>): number {
   return Object.values(stars).reduce((sum, count) => sum + count, 0);
 }
 
+export const TARGET_SCORE = 100;
+
 /** Indeks keberhasilan 0–100: bintang yang didapat dibanding bintang maksimum. */
 export function successScore(stars: number, maxStars: number): number {
   return Math.round((stars / maxStars) * 100);

@@ -20,6 +20,10 @@
   font-weight: 900;
 }
 
+.score__target {
+  font-size: 16px;
+}
+
 .score__number {
   display: flex;
   align-items: baseline;

@@ -83,6 +83,10 @@
   height: 28px;
 }
 
+.map__target {
+  margin-top: 10px;
+}
+
 .map__board {
   position: relative;
   flex: 1;

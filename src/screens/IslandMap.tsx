@@ -4,11 +4,12 @@ import { Button } from '../components/Button';
 import { Cloud } from '../components/Cloud';
 import { Komo } from '../components/Komo';
 import { Stars } from '../components/Stars';
+import { TargetBar } from '../components/TargetBar';
 import { levels } from '../data/levels';
-import { totalStars } from '../game/stars';
+import { successScore, totalStars } from '../game/stars';
 import type { Level, Progress } from '../game/types';
 import { RegionArt } from '../icons/regions';
-import { BackIcon, BookIcon, LockIcon, StarIcon, TrophyIcon } from '../icons/ui';
+import { BackIcon, BookIcon, LockIcon, StarIcon } from '../icons/ui';
 import { playSound } from '../lib/sound';
 import './IslandMap.css';
 
@@ -78,6 +79,10 @@ export function IslandMap({ progress, onBack, onOpenBook, onOpenScore, onSelectL
           </p>
         </header>
 
+        <div className="map__target">
+          <TargetBar score={successScore(starCount, levels.length * 3)} onClick={onOpenScore} />
+        </div>
+
         <div className="map__board">
           <svg className="map__route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <path d={routePath} />
@@ -103,9 +108,6 @@ export function IslandMap({ progress, onBack, onOpenBook, onOpenScore, onSelectL
           <p className="map__message" role="status">
             {message}
           </p>
-          <Button variant="icon" label="Buka Papan Skor" onClick={onOpenScore}>
-            <TrophyIcon />
-          </Button>
           <Button variant="icon" label="Buka Buku Stiker" onClick={onOpenBook}>
             <BookIcon />
           </Button>

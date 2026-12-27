@@ -1,7 +1,7 @@
 import { Button } from '../components/Button';
 import { Stars } from '../components/Stars';
 import { levels } from '../data/levels';
-import { successScore, totalStars } from '../game/stars';
+import { successScore, TARGET_SCORE, totalStars } from '../game/stars';
 import type { Progress } from '../game/types';
 import { BackIcon } from '../icons/ui';
 import './Rewards.css';
@@ -38,6 +38,11 @@ export function ScoreBoard({ progress, onBack }: { progress: Progress; onBack: (
             <span style={{ width: `${score}%` }} />
           </div>
           <p className="score__praise">{getPraise(score)}</p>
+          <p className="score__target">
+            {score >= TARGET_SCORE
+              ? 'Target tercapai!'
+              : `Target ${TARGET_SCORE}: kurang ${TARGET_SCORE - score} lagi.`}
+          </p>
         </section>
 
         <ol className="score__list">

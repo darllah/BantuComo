@@ -2,7 +2,7 @@ import { useEffect, useReducer } from 'react';
 import { levels } from './data/levels';
 import { gameReducer, getLevel } from './game/reducer';
 import type { GameState } from './game/reducer';
-import { calcStars, totalStars } from './game/stars';
+import { calcStars, successScore, totalStars } from './game/stars';
 import { setSoundEnabled } from './lib/sound';
 import { loadProgress, saveProgress } from './lib/storage';
 import { BagGame } from './screens/BagGame';
@@ -76,6 +76,7 @@ export function App() {
         <StickerReward
           level={level}
           stars={calcStars(run.firstTryCount)}
+          score={successScore(totalStars(progress.stars), levels.length * 3)}
           actionLabel={isLastLevel ? 'SERTIFIKAT' : 'KEMBALI KE PETA'}
           onDone={() => dispatch({ type: 'goTo', screen: isLastLevel ? 'certificate' : 'map' })}
         />
